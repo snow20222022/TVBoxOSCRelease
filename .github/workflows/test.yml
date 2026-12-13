@@ -1,5 +1,8 @@
 name: Test
 
+permissions:
+  contents: read
+
 on:
   schedule:
     - cron: 59 */23 * * *
@@ -17,6 +20,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -193,6 +198,8 @@ jobs:
   clean:
     needs: build
     runs-on: ubuntu-24.04
+    permissions:
+      actions: write
     steps:
       - name: Delete older workflow runs and artifacts
         uses: Mattraks/delete-workflow-runs@main
