@@ -192,8 +192,12 @@ jobs:
           git pull --rebase
           sed -i "/${{ matrix.userName }}\/${{ matrix.repoName }}/s#Updated: [a-zA-Z0-9]*#Updated: ${{ env.commit }}#" README.md
           git add --all
-          git commit -m "${{ env.commit }}"
-          git push -u -f origin master
+          if ! git diff --cached --quiet; then
+            git commit -m "${{ env.commit }}"
+            git push -u -f origin master
+          else
+            echo "README 已是最新 commit，无需提交"
+          fi
 
   clean:
     needs: build
